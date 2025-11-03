@@ -847,6 +847,7 @@ ifeq ($(TARGET_ENABLE_FASTRPC_TEST), true)
  PRODUCT_PACKAGES_DEBUG += libcalculator_skel
 endif
 
+
 #Hibernation Script
 PRODUCT_COPY_FILES += device/qcom/gen4_gvm/hiber.sh:$(TARGET_COPY_OUT_VENDOR)/bin/hiber.sh
 PRODUCT_COPY_FILES += device/qcom/gen4_gvm/hiber_restore.sh:$(TARGET_COPY_OUT_VENDOR)/bin/hiber_restore.sh
@@ -857,6 +858,14 @@ TARGET_SUPPORTS_VM_AUTO := false
 else
 TARGET_SUPPORTS_VM_AUTO := true
 endif
+
+
+AB_OTA_POSTINSTALL_CONFIG += \
+               RUN_POSTINSTALL_vendor=true \
+               FILESYSTEM_TYPE_vendor=ext4 \
+               POSTINSTALL_OPTIONAL_vendor=true
+
+
 
 ###################################################################################
 # This is the End of target.mk file.
